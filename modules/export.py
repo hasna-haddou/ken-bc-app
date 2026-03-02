@@ -27,7 +27,7 @@ def app():
     - Densité : {result['inputs']['Densité']}
     
     RÉSULTATS :
-    - Score KEN-BC : {result['score']} / 9
+    - Score KEN-BC : {result['score']} / {result.get('score_max', 16)}
     - Niveau de Risque : {result['risk'].upper()}
     
     DÉTAILS DU SCORE :

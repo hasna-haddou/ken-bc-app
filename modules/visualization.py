@@ -9,32 +9,31 @@ def app():
         return
 
     result = st.session_state['patient_result']
-    score = result['score']
+    score = result.get('score', 0)
+    score_max = result.get('score_max', 16)
     
-    st.write(f"### Score calculé : {score} / 9")
+    st.write(f"### Score calculé : {score} / {score_max}")
     
     # Simple Gauge using Matplotlib
-    fig, ax = plt.subplots(figsize=(6, 2))
+    fig, ax = plt.subplots(figsize=(8, 2))
     
-    # Define zones
-    # 0-2: Low (Green), 3-5: Intermediate (Orange), 6-9: High (Red)
-    # Total range 0-9
+    # Define zones for 16 points scale
+    # 0-5: Low (Green), 6-10: Intermediate (Orange), 11-16: High (Red)
     
     # Draw bars
-    ax.barh(0, 4, left=0, color='green', height=0.5, label='Faible') # 0, 1, 2, 3 (4 units)
-    ax.barh(0, 3, left=4, color='orange', height=0.5, label='Intermédiaire') # 4, 5, 6 (3 units)
-    ax.barh(0, 3, left=7, color='red', height=0.5, label='Élevé') # 7, 8, 9 (3 units)
+    ax.barh(0, 6, left=0, color='green', height=0.5, label='Faible') # 0-5
+    ax.barh(0, 5, left=6, color='orange', height=0.5, label='Intermédiaire') # 6-10
+    ax.barh(0, 6, left=11, color='red', height=0.5, label='Élevé') # 11-16
     
     # Add marker for patient score
-    # Center of unit: x + 0.5? No, just x.
     ax.plot([score], [0], marker='v', markersize=15, color='black', linestyle='None')
     ax.text(score, 0.4, "Votre Patiente", ha='center', fontweight='bold')
     
     # Formatting
-    ax.set_xlim(0, 10) # Extended to 10 to cover score 9 properly
+    ax.set_xlim(0, 17) # Extended to 17 to cover score 16 properly
     ax.set_ylim(-1, 1)
     ax.set_yticks([])
-    ax.set_xticks(range(11))
+    ax.set_xticks(range(18))
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
     ax.spines['left'].set_visible(False)
@@ -44,9 +43,9 @@ def app():
     st.pyplot(fig)
     
     st.markdown("""
-    *   🟩 **0 - 3** : Risque Faible
-    *   🟧 **4 - 6** : Risque Intermédiaire
-    *   🟥 **7+** : Risque Élevé
+    *   🟩 **0 - 5** : Risque Faible
+    *   🟧 **6 - 10** : Risque Intermédiaire
+    *   🟥 **11+** : Risque Élevé
     """)
     
     st.success(f"Risque identifié : **{result['risk']}**")
